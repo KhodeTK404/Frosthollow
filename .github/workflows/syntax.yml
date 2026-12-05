@@ -1,0 +1,32 @@
+name: Syntax check
+
+# There is no console on the phone this game is written on, so every module is
+# parsed here instead: a single syntax error fails the whole import graph and
+# leaves a black page, and this run names the file and the line.
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  parse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Parse every ES module
+        shell: bash
+        run: |
+          status=0
+          while IFS= read -r file; do
+            tmp="/tmp/check_$(echo "$file" | tr '/' '_').mjs"
+            cp "$file" "$tmp"
+            if ! node --check "$tmp" 2> /tmp/err; then
+              status=1
+              echo "----- $file"
+              cat /tmp/err
+              echo "::error file=$file::syntax error"
+            fi
+          done < <(find src -name '*.js')
+          exit $status
