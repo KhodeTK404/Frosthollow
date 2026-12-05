@@ -29,9 +29,17 @@ jobs:
         with:
           enablement: true
       - name: Collect the site
+        # Only what the browser needs: the page, the modules, the styles, the
+        # vendored engine and the icon. The repository's own history and the
+        # workflows stay out of the published folder.
+        run: |
+          mkdir -p _site
+          cp index.html game.json _site/
+          cp -R src styles vendor assets _site/
+      - name: Upload the site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
