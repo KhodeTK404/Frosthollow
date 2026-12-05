@@ -29,5 +29,39 @@ camera.lookAt(0, 6, 0);
 
 // On window so the running game can be inspected from outside the module graph.
 window.game = new SceneManager(renderer, camera, stage);
-window.game.start(GameScene);
-window.game.run();
+
+// There is no console here: an exception that escapes a frame leaves a black
+// screen and nothing to read. The first one is printed into the page instead,
+// naming the file and the line, so a failure can be reported rather than
+// guessed at.
+function reportError(title, detail) {
+  const box = document.createElement('pre');
+  box.textContent = `${title}\n\n${detail}`;
+  Object.assign(box.style, {
+    position: 'fixed',
+    inset: '0',
+    margin: '0',
+    padding: '24px',
+    font: '13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace',
+    color: '#ffd9d9',
+    background: 'rgba(12, 10, 14, 0.94)',
+    whiteSpace: 'pre-wrap',
+    overflow: 'auto',
+    zIndex: '99'
+  });
+  document.body.appendChild(box);
+}
+
+window.addEventListener('error', (event) => {
+  if (event.error) reportError(event.message, event.error.stack ?? '');
+});
+window.addEventListener('unhandledrejection', (event) => {
+  reportError('Unhandled rejection', String(event.reason?.stack ?? event.reason));
+});
+
+try {
+  window.game.start(GameScene);
+  window.game.run();
+} catch (error) {
+  reportError('The game could not start', error?.stack ?? String(error));
+}

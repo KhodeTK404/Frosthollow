@@ -645,12 +645,3 @@ export function makeShield() {
   group.add(rim);
   return group;
 }
-
-/// Releases every cached geometry and material. The scene graph has already
-/// disposed what it held by the time this runs, so it only forgets the map
-/// entries; double-disposing a geometry Three.js has freed is a warning, and
-/// reusing one is a crash, so forgetting is the safe half.
-export function resetCharacterCaches() {
-  geometryCache.clear();
-  materialCache.clear();
-}
