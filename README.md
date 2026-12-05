@@ -13,6 +13,16 @@ at runtime.
 Open the project's preview with **Run**. There is no build step: the browser
 loads `index.html`, then `src/main.js`, and every other module from there.
 
+On a phone, play it from GitHub instead — the repository is mirrored to a public
+one, which a CDN serves as a web page:
+
+- <https://rawcdn.githack.com/KhodeTK404/Frosthollow/main/index.html>
+
+The first visit shows a "One more step" notice; tap **Open the page** once, then
+add it to the home screen. The mirror lives at
+<https://github.com/KhodeTK404/Frosthollow>, and `main` there must be pushed
+whenever `pc` moves here, or the CDN keeps serving the older game.
+
 ## Controls
 
 | Action | Desktop | Touch |
