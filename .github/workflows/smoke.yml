@@ -1,0 +1,21 @@
+name: Smoke test
+
+# The game is written on a phone, where nothing shows a console, so the page is
+# opened in a headless browser here: the console, the uncaught errors and the
+# page's own error overlay are printed into the run's log.
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install a headless browser
+        run: npm install puppeteer@23
+      - name: Open the game and report what it says
+        run: node tools/smoke.mjs
